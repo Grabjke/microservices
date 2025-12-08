@@ -5,6 +5,10 @@ namespace FileService.Domain;
 
 public sealed record FileName
 {
+    //ef core
+    private FileName()
+    {
+    }
     public string Name { get; }
     public string Extension { get; }
 

@@ -5,6 +5,10 @@ namespace FileService.Domain;
 
 public sealed record StorageKey
 {
+    //ef core
+    public StorageKey()
+    {
+    }
     public string Key { get; }
     public string Prefix { get; }
     public string Location { get; }

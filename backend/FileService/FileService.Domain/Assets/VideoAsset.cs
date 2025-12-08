@@ -12,6 +12,8 @@ public class VideoAsset : MediaAsset
 
     public static readonly string[] AllowedExtensions = ["mp4", "mkv", "avi", "mov"];
 
+    //ef core
+    private VideoAsset() { }
     private VideoAsset(
         Guid id,
         MediaData mediaData,

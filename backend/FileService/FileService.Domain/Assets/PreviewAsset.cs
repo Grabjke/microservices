@@ -14,6 +14,7 @@ public class PreviewAsset : MediaAsset
 
     public static readonly string[] AllowedExtensions = ["jpg", "jpeg", "png", "webp"];
 
+    //ef core
     private PreviewAsset()
     {
     }

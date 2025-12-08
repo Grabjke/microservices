@@ -5,6 +5,8 @@ namespace FileService.Domain;
 
 public sealed record ContentType
 {
+    // EF Core
+    private ContentType() { }
     public string Value { get; }
     public MediaType Category { get; }
 
