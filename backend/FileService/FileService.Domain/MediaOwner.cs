@@ -5,6 +5,10 @@ namespace FileService.Domain;
 
 public sealed record MediaOwner
 {
+    //ef core
+    private MediaOwner()
+    {
+    }
     private static readonly HashSet<string> AllowedContexts = [ "user", "department"];
     public Guid EntityId { get; }
     public string Context { get; }

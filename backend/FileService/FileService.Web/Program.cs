@@ -1,3 +1,4 @@
+using FileService.Infrastructure.Postgres;
 using FileService.Web.Configuration;
 using Microsoft.OpenApi.Models;
 
@@ -9,6 +10,9 @@ builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "File Service", Version = "v1" });
 });
+
+builder.Services
+    .AddInfrastructurePostgres(builder.Configuration);
 
 var app = builder.Build();
 
