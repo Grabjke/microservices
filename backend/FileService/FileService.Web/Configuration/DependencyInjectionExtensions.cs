@@ -1,4 +1,6 @@
 ﻿using FileService.Core;
+using FileService.Infrastructure.Postgres;
+using FileService.Infrastructure.S3;
 using Framework.Endpoints;
 using Framework.Logging;
 
@@ -12,6 +14,8 @@ public static class DependencyInjectionExtensions
             .AddEndpoints(typeof(DependencyInjectionCoreExtensions).Assembly);
 
         services
+            .AddInfrastructurePostgres(configuration)
+            .AddS3(configuration)
             .AddCore(configuration);
         
         return services;

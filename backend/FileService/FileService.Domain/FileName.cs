@@ -10,12 +10,14 @@ public sealed record FileName
     {
     }
     public string Name { get; }
+    public string Value { get; }
     public string Extension { get; }
 
     private FileName(string name, string extension)
     {
         Name = name;
         Extension = extension;
+        Value = name + "." + extension;
     }
 
     public static Result<FileName, Error> Create(string fileName)

@@ -1,5 +1,7 @@
-﻿using CSharpFunctionalExtensions;
+﻿using System.Linq.Expressions;
+using CSharpFunctionalExtensions;
 using FileService.Core;
+using FileService.Core.FilesStorage;
 using FileService.Domain.Assets;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -23,24 +25,32 @@ public class MediaAssetsRepository : IMediaAssetsRepository
         CancellationToken cancellationToken = default)
     {
         _dbContext.MediaAssets.Add(mediaAsset);
+        await _dbContext.SaveChangesAsync(cancellationToken);
+        return mediaAsset.Id;
+    }
+
+    public async Task<Result<MediaAsset, Error>> GetBy(
+        Expression<Func<MediaAsset, bool>> predicate,
+        CancellationToken cancellationToken)
+    {
+        var record = await _dbContext.MediaAssets.FirstOrDefaultAsync(predicate, cancellationToken);
+        if (record is null)
+            return GeneralErrors.NotFound(null, "медиа файл");
+
+        return record;
+    }
+
+    public async Task<UnitResult<Error>> SaveAsync(CancellationToken cancellationToken)
+    {
         try
         {
             await _dbContext.SaveChangesAsync(cancellationToken);
-            return mediaAsset.Id;
+            return UnitResult.Success<Error>();
         }
-        catch (DbUpdateException ex) when (ex.InnerException is PostgresException pgEx)
+        catch (Exception e)
         {
-            return GeneralErrors.Failure();
-        }
-        catch (OperationCanceledException ex)
-        {
-            _logger.LogError(ex, "Operation was cancelled while creating mediaAsset");
-            return GeneralErrors.Failure();
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Unexpected error while creating mediaAsset");
-            return GeneralErrors.Failure();
+            _logger.LogError("Error occured while saving changes Exception={Exception}" ,e.Message);
+            return UnitResult.Failure(Error.Failure("save.changes.error", "Error occured while saving changes"));
         }
     }
 }

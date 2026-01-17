@@ -40,7 +40,7 @@
 
     <PropertyGroup>
         <PackageId>Framework</PackageId>
-        <Version>0.0.1</Version>
+        <Version>0.0.4</Version>
         <Authors>Grabjke</Authors>
         <Company>Grabjke</Company>
         <PackageDescription>Framework</PackageDescription>

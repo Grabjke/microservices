@@ -5,7 +5,7 @@ namespace Core.Validation;
 
 public static class ValidationExtensions
 {
-    public static Errors ToList(this ValidationResult validationResult)
+    public static Errors ToErrorList(this ValidationResult validationResult)
     {
         var validationErrors = validationResult.Errors;
 

@@ -42,7 +42,7 @@ namespace FileService.Infrastructure.Postgres.Migrations
                         .HasColumnType("jsonb")
                         .HasColumnName("raw_key");
 
-                    b.Property<string>("Status")
+                    b.Property<string>("MediaStatus")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -57,7 +57,7 @@ namespace FileService.Infrastructure.Postgres.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Status", "CreatedAt");
+                    b.HasIndex("MediaStatus", "CreatedAt");
 
                     b.ToTable("media_assets", (string)null);
 
@@ -89,11 +89,11 @@ namespace FileService.Infrastructure.Postgres.Migrations
 
                             b1.Property<int>("ExpectedChunksCount")
                                 .HasColumnType("integer")
-                                .HasColumnName("expected_chunks_count");
+                                .HasAnnotation("Relational:JsonPropertyName", "expected_chunks_count");
 
                             b1.Property<long>("Size")
                                 .HasColumnType("bigint")
-                                .HasColumnName("size");
+                                .HasAnnotation("Relational:JsonPropertyName", "size");
 
                             b1.HasKey("MediaAssetId");
 
@@ -112,12 +112,12 @@ namespace FileService.Infrastructure.Postgres.Migrations
                                     b2.Property<string>("Category")
                                         .IsRequired()
                                         .HasColumnType("text")
-                                        .HasColumnName("category");
+                                        .HasAnnotation("Relational:JsonPropertyName", "category");
 
                                     b2.Property<string>("Value")
                                         .IsRequired()
                                         .HasColumnType("text")
-                                        .HasColumnName("value");
+                                        .HasAnnotation("Relational:JsonPropertyName", "value");
 
                                     b2.HasKey("MediaDataMediaAssetId");
 
@@ -135,12 +135,17 @@ namespace FileService.Infrastructure.Postgres.Migrations
                                     b2.Property<string>("Extension")
                                         .IsRequired()
                                         .HasColumnType("text")
-                                        .HasColumnName("extension");
+                                        .HasAnnotation("Relational:JsonPropertyName", "extension");
 
                                     b2.Property<string>("Name")
                                         .IsRequired()
                                         .HasColumnType("text")
-                                        .HasColumnName("name");
+                                        .HasAnnotation("Relational:JsonPropertyName", "name");
+
+                                    b2.Property<string>("Value")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasAnnotation("Relational:JsonPropertyName", "full_name");
 
                                     b2.HasKey("MediaDataMediaAssetId");
 
@@ -157,33 +162,7 @@ namespace FileService.Infrastructure.Postgres.Migrations
                                 .IsRequired();
                         });
 
-                    b.OwnsOne("FileService.Domain.MediaOwner", "Owner", b1 =>
-                        {
-                            b1.Property<Guid>("MediaAssetId")
-                                .HasColumnType("uuid");
-
-                            b1.Property<string>("Context")
-                                .IsRequired()
-                                .HasMaxLength(50)
-                                .HasColumnType("character varying(50)")
-                                .HasColumnName("owner_context");
-
-                            b1.Property<Guid>("EntityId")
-                                .HasColumnType("uuid")
-                                .HasColumnName("owner_entity_id");
-
-                            b1.HasKey("MediaAssetId");
-
-                            b1.ToTable("media_assets");
-
-                            b1.WithOwner()
-                                .HasForeignKey("MediaAssetId");
-                        });
-
                     b.Navigation("MediaData")
-                        .IsRequired();
-
-                    b.Navigation("Owner")
                         .IsRequired();
                 });
 #pragma warning restore 612, 618
