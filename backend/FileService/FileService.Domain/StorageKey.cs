@@ -1,4 +1,5 @@
-﻿using CSharpFunctionalExtensions;
+﻿using System.Text.Json.Serialization;
+using CSharpFunctionalExtensions;
 using SharedKernel;
 
 namespace FileService.Domain;
@@ -15,6 +16,7 @@ public sealed record StorageKey
     public string Value { get; }
     public string FullPath { get; }
     
+    [JsonConstructor]
     private StorageKey(string location, string prefix, string key)
     {
         Location = location;

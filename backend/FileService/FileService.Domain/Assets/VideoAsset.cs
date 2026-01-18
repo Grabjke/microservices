@@ -18,13 +18,12 @@ public class VideoAsset : MediaAsset
         Guid id,
         MediaData mediaData,
         MediaStatus status,
-        MediaOwner owner,
         StorageKey key)
-        : base(id, mediaData, status, AssetType.VIDEO, owner, key)
+        : base(id, mediaData, status, AssetType.VIDEO,key)
     {
     }
 
-    public static UnitResult<Error> Validate(MediaData mediaData)
+    private static UnitResult<Error> Validate(MediaData mediaData)
     {
         if (!AllowedExtensions.Contains(mediaData.FileName.Extension))
         {
@@ -47,7 +46,7 @@ public class VideoAsset : MediaAsset
         return UnitResult.Success<Error>();
     }
 
-    public static Result<VideoAsset, Error> CreateForUpload(Guid id, MediaData mediaData, MediaOwner owner)
+    public static Result<VideoAsset, Error> CreateForUpload(Guid id, MediaData mediaData)
     {
         UnitResult<Error> validationResult = Validate(mediaData);
         if (validationResult.IsFailure)
@@ -61,7 +60,6 @@ public class VideoAsset : MediaAsset
             id,
             mediaData,
             MediaStatus.UPLOADING,
-            owner,
             key.Value);
     }
 }

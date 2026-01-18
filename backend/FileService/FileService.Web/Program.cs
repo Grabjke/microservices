@@ -12,15 +12,13 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 builder.Services
+    .AddConfiguration(builder.Configuration)
     .AddInfrastructurePostgres(builder.Configuration);
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
 app.Configure();
 
 app.Run();
+
+public partial class Program;

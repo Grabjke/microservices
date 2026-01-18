@@ -8,12 +8,13 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\FileService.Contracts\FileService.Contracts.csproj" />
       <ProjectReference Include="..\FileService.Domain\FileService.Domain.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="core" Version="0.0.1" />
-      <PackageReference Include="framework" Version="0.0.1" />
+      <PackageReference Include="Core" Version="0.0.2" />
+      <PackageReference Include="Framework" Version="0.0.4" />
     </ItemGroup>
 
 </Project>

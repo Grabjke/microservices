@@ -1,4 +1,5 @@
 ﻿using FileService.Core;
+using FileService.Core.FilesStorage;
 using FileService.Infrastructure.Postgres.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -23,6 +24,9 @@ public static class DependencyInjectionExtensions
         IConfiguration configuration)
     {
         services.AddDbContext<FileServiceDbContext>(options =>
+            options.UseNpgsql(configuration.GetConnectionString("Database")));
+
+        services.AddDbContext<IReadDbContext, FileServiceDbContext>(options =>
             options.UseNpgsql(configuration.GetConnectionString("Database")));
 
         return services;

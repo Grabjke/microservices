@@ -17,7 +17,7 @@
 
     <PropertyGroup>
         <PackageId>SharedKernel</PackageId>
-        <Version>0.0.1</Version>
+        <Version>0.0.2</Version>
         <Authors>Grabjke</Authors>
         <Company>Grabjke</Company>
         <PackageDescription>SharedKernel</PackageDescription>
