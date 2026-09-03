@@ -1,10 +1,11 @@
-﻿version: '3.8'
-services:
+﻿services:
   fileservice.web:
     image: fileservice.web
     build:
       context: .
       dockerfile: FileService.Web/Dockerfile
+      secrets:
+        - nugetconfig
     ports:
       - "8080:80"
     depends_on:
@@ -47,3 +48,8 @@ services:
 volumes:
   postgres-data:
   minio_data:
+
+secrets:
+  # Local-only NuGet credentials for the private "github" feed; never committed.
+  nugetconfig:
+    file: ${HOME}/.nuget/NuGet/NuGet.Config
